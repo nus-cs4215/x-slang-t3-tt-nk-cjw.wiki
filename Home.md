@@ -2,9 +2,9 @@
 
 This document is intended for developers. It has been written in the hope that it might help future developers navigate through Racket Interpreter's source code.
 
-![](images/overview-t.jpg)
-
 Racket Interpreter takes Racket code, compiles it to FEP, interpretes it as Javascript, and runs it.
+
+![](images/overview-t.jpg)
 
 ## Program flow
 
