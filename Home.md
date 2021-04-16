@@ -16,7 +16,7 @@ Next is the evaluation phase, we take in the FEP obtained from compilation and e
 
 # Key Components
 
-## [Compiler](Compiler.md)
+## [Compiler](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Compiler)
 
 Compiler to compile Syntax to Fully Expanded Programs (FEP) using Syntax-transformers.
 
