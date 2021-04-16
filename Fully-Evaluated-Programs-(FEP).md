@@ -4,7 +4,7 @@ You may find the source for `fep-types` [here](https://github.com/nus-cs4215/x-s
 
 A valid *FEP* is denoted by the sum-type: `ModuleForm`.
 
-You may take a look at the [tests]() for examples of valid *FEP* programs.
+You may take a look at the output of [compilation tests](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/src/compiler/__tests__/compiler.ts) for examples of valid *FEP* programs. Look at the `expected` snapshots.
 
 ## References
 
