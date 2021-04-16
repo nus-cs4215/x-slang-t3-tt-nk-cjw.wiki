@@ -6,8 +6,6 @@ Racket Interpreter takes Racket code, compiles it to FEP, interpretes it as Java
 
 ![](images/overview-t.jpg)
 
-The project has several [Entrypoints](#entrypoints), which use underlying functionality from the [Backend](#Backend).
-
 # Key Components
 
 ## [Compiler](Compiler.md)
