@@ -2,7 +2,7 @@
 
 This document is intended for developers. It has been written in the hope that it might help future developers navigate through Racket Interpreter's source code.
 
-Racket Interpreter takes Racket code, compiles it to FEP, interpretes it as Javascript, and runs it.
+Racket Interpreter takes Racket code, compiles it to FEP, interprets it as Javascript, and runs it.
 
 ![](images/overview-t.jpg)
 
@@ -18,7 +18,7 @@ Next is the evaluation phase, we take in the FEP obtained from compilation and e
 
 ## [Compiler](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Compiler)
 
-Compiler to compile Syntax to Fully Expanded Programs (FEP) using Syntax-transformers.
+Should be called macro expander if we're being pedantic. Compiles Syntax to Fully Expanded Programs (FEP) using syntax transformers and core transformers.
 
 ## [Evaluator](Evaluator.md)
 
