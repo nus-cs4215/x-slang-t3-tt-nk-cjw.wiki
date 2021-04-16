@@ -10,9 +10,9 @@ Racket Interpreter takes Racket code, compiles it to FEP, interpretes it as Java
 
 ![](images/flow.png)
 
-The first part is our compilation phase. We take programs (as Text), and pass it into our Reader. This parses it into Syntax, which is a *List Structure*. Next, we run this through our macro expander, to get fully evaluated programs (FEP).
+The first part is our compilation phase. We take programs (as Text), and pass it into our [`Reader`](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/src/reader/reader.ts). This parses it into Syntax, which is a *List Structure*. Next, we run this through our macro expander, to get fully evaluated programs (FEP).
 
-Next is the evaluation phase, we take in the FEP obtained from compilation and evaluate it. This gives us a value, which is represented as a *List Structure* / *Primitive value*. Finally we print the output using the `Printer`, as Text.
+Next is the evaluation phase, we take in the FEP obtained from compilation and evaluate it. This gives us a value, which is represented as a *List Structure* / *Primitive value*. Finally we print the output using the [`Printer`](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/src/printer/printer.ts), as Text.
 
 # Key Components
 
