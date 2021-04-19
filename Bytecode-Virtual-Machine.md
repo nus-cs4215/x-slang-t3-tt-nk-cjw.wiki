@@ -21,12 +21,49 @@ E1 -> s1, E2 -> s2, ... En -> sn
 E1 -> s1, E2 -> s2, ... En -> sn, F1 -> t1, F2 -> t2, ... Fn -> tn
 --------------------------------
 (let ([x1 E1] [x2 E2] ... [xn E3]) F1 F2 ... Fn) -> 
-s1.s2. ... .sn.EXTEND_ENV.ADD_BINDING <xn id>.ADD_BINDING <x(n-1) id>. ... .ADD_BINDING <x1 id>.t1.t2. ... .tn
+s1.s2. ... .sn.
+EXTEND_ENV.
+ADD_BINDING <xn id>.
+ADD_BINDING <x(n-1) id>. 
+... .
+ADD_BINDING <x1 id>.
+t1.t2. ... .tn
 
 
 E1 -> s1, E2 -> s2, ... En -> sn, F1 -> t1, F2 -> t2, ... Fn -> tn
 --------------------------------
 (letrec ([x1 E1] [x2 E2] ... [xn E3]) F1 F2 ... Fn) -> 
-EXTEND_ENV.ADD_BINDING_UNDEFINED <x1 id>.ADD_BINDING_UNDEFINED <x2 id>. ... .ADD_BINDING_UNDEFINED <xn id>.s1.SET_ENV <x1 id>.s2.SET_ENV <x2 id>. ... .SET_ENV <xn id>.t1.t2. ... .tn
+EXTEND_ENV.
+ADD_BINDING_UNDEFINED <x1 id>.
+ADD_BINDING_UNDEFINED <x2 id>.
+ ... .
+ADD_BINDING_UNDEFINED <xn id>.
+s1.ADD_BINDING <x1 id>.
+s2.ADD_BINDING <x2 id>. 
+... .
+sn.ADD_BINDING <xn id>.
+t1.t2. ... .tn
 
+----------
+(quote E) -> MAKE_CONST <E id>
+
+f -> fc, E1 -> s1, E2 -> s2, ... , En -> sn
+------------------------------------------
+(#%plain-app (f) ((E1) (E2) ... (En))) ->
+fc.s1.s2. ... .sn.CALL n
+
+-----------------------
+(#%variable-reference x) -> GET_ENV <x id>
+
+E -> s
+----------------------
+(set! x (E)) -> s.SET_ENV <x id>
+
+E -> s
+------------
+(define x (E)) -> s.ADD_BINDING <x id>
+
+E -> s
+----------
+(define-syntax x (E)) -> s.ADD_SYNTAX_BINDING <x id>
 ```
