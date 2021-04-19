@@ -1,0 +1,1 @@
+We explored an evaluator implementation that first compiles the FEP program into our Bytecode representation, and then evaluates the Bytecode in a Virtual Machine.
