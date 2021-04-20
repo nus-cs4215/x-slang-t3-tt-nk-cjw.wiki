@@ -2,4 +2,6 @@
 
 ![](images/compiler-flow.png)
 
-The compiler 
+# Dependency graph
+
+![](images/compiler-dependencies.svg)
