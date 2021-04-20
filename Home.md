@@ -32,3 +32,4 @@ A CLI tool for running `*.rkt` files.
 
 ## [FEP](fep.md)
 
+A [Full Expanded Program (FEP)](fep.md) is produced at the end of the Compiler Phase (if no error occurs). This gets evaluated by the [Evaluator](Evaluator.md)
