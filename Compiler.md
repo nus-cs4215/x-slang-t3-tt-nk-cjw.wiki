@@ -24,13 +24,16 @@ The Compiler requires several core components:
 
 ## Compilation Process
 
-![](images/compiler-flow.png).
+![](images/compiler-flow.png)
 
 The Compiler is responsible for the following phases:
 
-1. Parsing input programs into Racket Syntax.
+1. Parsing input programs into Racket Syntax, represented as `SExpr`.
 
-2. Syntax Transformation from Racket Syntax to [Fully Evaluated Programs](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Fully-Evaluated-Programs-Specification-(FEP)).
+1. Syntax Transformation from `SExpr` to [Fully Evaluated Programs](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Fully-Evaluated-Programs-Specification-(FEP)).
 
-It starts off by invoking the `compile` function.
+    ```
+    SExpr >> Compile -> expand_once -> module_core_transformer -> recursively compile -> FEP
+    ```
 
+    This occurs via the `compile` function. It takes in the components mentioned in the previous section, and the `SExpr`. It then performs atomic syntax transformation, via `expand_once`, until we reach FEP or an erroring state. Valid programs are wrapped with `module` which binds to `module_core_transformer`. This gets invoked by the first call to `expand_once` This binding is supplied by the initial environment.
