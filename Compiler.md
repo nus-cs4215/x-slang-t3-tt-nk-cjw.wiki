@@ -1,6 +1,12 @@
 # Compiler
 
-![](images/compiler-flow.png)
+The Compiler is responsible for the following phases:
+
+1. Parsing input programs into Racket Syntax.
+
+2. Syntax Transformation from Racket Syntax to [Fully Evaluated Programs](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Fully-Evaluated-Programs-Specification-(FEP)).
+
+![](images/compiler-flow.png).
 
 # Dependency graph
 
