@@ -9,6 +9,10 @@ In general terms, a Compiler translates code written in one programming language
 
 The Compiler requires several core components:
 
+1. Parser (Program -> Syntax)
+
+    This parses the Program into Syntax, which we pass into our Syntax Transformers.
+
 1. CompilerHost
 
     The `CompilerHost` is a Virtual File System which allows us to persist intermediate Compilation artifacts. This makes them available to the Compilation Environment. For instance, we load our Racket standard libraries and kernel into this host. Custom libraries can also be compiled and made available before compiling our main program (See [`testing`](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/2bad86dc21c9fff067296454d15f14d994dd491a/src/testing/test-runner.ts#L26) and [`repl`](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/2bad86dc21c9fff067296454d15f14d994dd491a/src/repl/repl.ts#L41).
@@ -17,15 +21,10 @@ The Compiler requires several core components:
 
     The Initial Compilation Environment can be found [here](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/src/compiler/initial-compilation-environment.ts). It introduces the `module_core_transformer`.
 
-1. Parser (Program -> Syntax)
-
-1. Syntax Transformers
-
-    - Core Transformers
-
-    - Syntax Transformers
 
 ## Compilation Process
+
+![](images/compiler-flow.png).
 
 The Compiler is responsible for the following phases:
 
@@ -33,4 +32,5 @@ The Compiler is responsible for the following phases:
 
 2. Syntax Transformation from Racket Syntax to [Fully Evaluated Programs](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Fully-Evaluated-Programs-Specification-(FEP)).
 
-![](images/compiler-flow.png).
+It starts off by invoking the `compile` function.
+
