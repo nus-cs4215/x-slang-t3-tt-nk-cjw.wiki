@@ -1,8 +1,6 @@
 # Compiler
 
-In general terms, a Compiler translates code written in one programming language to another. Racket is implemented as layers of languages:
-
-![](images/lang-dep-graph.svg)
+In general terms, a Compiler translates code written in one programming language to another. In Racket's context, this is done by composing Syntax Transformers. We pass in a Program as input to the composed Syntax transformer, and get back an FEP as output (note: this is a simplification, w/o considering error states).
 
 ## Compilation Components
 
