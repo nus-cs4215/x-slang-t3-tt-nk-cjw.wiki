@@ -4,4 +4,4 @@
 
 # Dependency graph
 
-![](images/compiler-deps-graph.svg)
+![](images/compiler-dep-graph.svg)
