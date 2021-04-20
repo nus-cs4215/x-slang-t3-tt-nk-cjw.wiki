@@ -26,7 +26,7 @@ Evaluator for Racket programs in FEP form.
 
 ## [Repl](Repl.md)
 
-A CLI tool for running `*.rkt` files.
+A non-interactive repl for compiling and running `*.rkt` source files.
 
 # Specifications
 
