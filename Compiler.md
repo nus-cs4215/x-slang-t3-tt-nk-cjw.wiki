@@ -9,8 +9,7 @@ The Compiler is responsible for the following phases:
 ## Compilation Components
 
 ![](images/compiler-dep-graph.svg)
-
-**View the full graph [here](https://raw.githubusercontent.com/wiki/nus-cs4215/x-slang-t3-tt-nk-cjw/images/compiler-dep-graph.svg).**
+*View the full graph [here](https://raw.githubusercontent.com/wiki/nus-cs4215/x-slang-t3-tt-nk-cjw/images/compiler-dep-graph.svg).*
 
 The Compiler requires several core components:
 
