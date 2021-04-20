@@ -1,6 +1,6 @@
 # Repl
 
-This takes Racket source files, compiles and evaluates them.
+This takes Racket module files, compiles and evaluates them. It returns the last expression in the source file.
 
 ## Inner workings
 
