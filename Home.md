@@ -20,16 +20,16 @@ Next is the evaluation phase, we take in the FEP obtained from compilation and e
 
 Should be called macro expander if we're being pedantic. Compiles Syntax to Fully Expanded Programs (FEP) using syntax transformers and core transformers.
 
-## [Evaluator](Evaluator.md)
+## [Evaluator](Evaluator)
 
 Evaluator for Racket programs in FEP form.
 
-## [Repl](Repl.md)
+## [Repl](Repl)
 
 A non-interactive repl for compiling and running `*.rkt` source files.
 
 # Specifications
 
-## [FEP](fep.md)
+## [FEP](fep)
 
 A [Full Expanded Program (FEP)](fep.md) is produced at the end of the Compiler Phase (if no error occurs). This gets evaluated by the [Evaluator](Evaluator.md).
