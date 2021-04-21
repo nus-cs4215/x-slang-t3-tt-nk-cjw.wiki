@@ -143,15 +143,24 @@ We represent these properties in this manner: `(OS, ENV, CID, PC, RTS)`. Let `=>
 
 ## Execution Specification
 The following is a specification of the execution of the bytecodes:
+
+### Literals
 ```
 S(PC) = MAKE_CONST <E id>
 ----------------------------- where s = PS.idToConst(<E id>)
 (OS, ENV, CID, PC, RTS) => (s.OS, ENV, CID, PC + 1, RTS)
+```
 
+### Sequencing
+```
 S(PC) = POP_N n
 ------------------
 (x1.x2. ... .xn.OS, ENV, CID, PC, RTS) => (OS, ENV, CID, PC + 1, RTS)
+```
 
+### Bindings
+
+```
 S(PC) = ADD_BINDING <x id>
 -------------------------- where x = PS.idToName(<x id>)
 (s.OS, ENV, CID, PC, RTS) => (OS, ENV[x <- s], CID, PC + 1, RTS)
@@ -165,9 +174,12 @@ S(PC) = GET_ENV <x id>
 (OS, ENV, CID, PC, RTS) => (s.OS, ENV, CID, PC + 1, RTS)
 
 S(PC) = SET_ENV <x id>
------------------------- where x = PC.idToName(<x id>)
+------------------------ where x = PC.idToName(<x id>), and ENV(x) != undefined
 (s.OS, ENV, CID, PC, RTS) => (OS, ENV[x <- s], CID, PC + 1, RTS)
+```
 
+### Jump Instructions
+```
 S(PC) = JUMP addr
 -------------
 (OS, ENV, CID, PC, RTS) => (OS, ENV, CID, addr, RTS)
@@ -179,7 +191,10 @@ S(PC) = JUMP_IF_FALSE addr
 S(PC) = JUMP_IF_FALSE addr
 --------------------------- if s = false
 (s.OS, ENV, CID, PC, RTS) => (OS, ENV, CID, addr, RTS)
+```
 
+### Scoping
+```
 S(PC) = EXTEND_ENV
 ------------------------ where ENV' is an environment with ENV as parent
 (OS, ENV, CID, PC, RTS) => (OS, ENV', CID, PC + 1, RTS)
@@ -187,7 +202,10 @@ S(PC) = EXTEND_ENV
 S(PC) = END_SCOPE
 ---------------------- where ENV' is an environment with ENV as parent
 (OS, ENV', CID, PC, RTS) => (OS, ENV, CID, PC + 1, RTS)
+```
 
+### Procedures and Applications
+```
 S(PC) = MAKE_FUNC <f id>
 ----------------------------- where PS.idToClosure(<f id>) = c
 (OS, ENV, CID, PC, RTS) => ((ENV, c.ID, c.formals, c.rest, c.body).OS, ENV, CID, PC + 1, RTS)
@@ -200,6 +218,5 @@ S(PC) = CALL n
 Assign PS.body to be body
 and where ENV'' = ENV'[f1 <- x1][f2 <- x2]...[fn <- xn]
 and f1 ... fn are the list of formals
-
 ```
 
