@@ -1,6 +1,6 @@
 # Evaluator
 
-There are 2 ways to evaluate our JS programs, transpilation and interpretation.
+There are 3 ways to evaluate our JS programs, transpilation and interpretation, and evaluation by compiling it to a bytecode and running it in the virtual machine.
 
 ## Transpilation
 
@@ -19,3 +19,6 @@ Finally, the epilogue reads out all the bindings that were loaded in, as well as
 As the program runs, we interpret each fragment of Racket FEP code as Javascript, then run it.
 
 The structure of the interpreter is pretty much identical to the meta-circular evaluator covered in CS1101S.
+
+## Bytecode Virtual Machine
+See [this](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Bytecode-Virtual-Machine) section
