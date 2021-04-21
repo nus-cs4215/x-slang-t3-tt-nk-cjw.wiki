@@ -8,7 +8,7 @@ We can manipulate a Racket Program using Syntax Transformers (Macros). See [Rack
 
 A sufficient workaround is to have a binding (in our case we use `repl-result`), and export it `(#%provide repl-result)`. After evaluation, we look up this binding to get our evaluation result. We assume the last statement to be the evaluated result, hence we wrap it in a `(define repl-result <last-stmt>)` which creates the binding.
 
-We implement the[`repl` macro](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/2bad86dc21c9fff067296454d15f14d994dd491a/src/repl/rkt/repl-compiler.rkt). This transforms the user program, returning the evaluation result of the last statement.
+This is implemented in the[`repl` macro](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/2bad86dc21c9fff067296454d15f14d994dd491a/src/repl/rkt/repl-compiler.rkt).
 
 ## Further improvements
 
