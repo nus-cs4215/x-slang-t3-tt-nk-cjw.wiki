@@ -34,5 +34,9 @@ A non-interactive repl for compiling and running `*.rkt` source files.
 
 A [Full Expanded Program (FEP)](fep.md) is produced at the end of the Compiler Phase (if no error occurs). This gets evaluated by the [Evaluator](Evaluator.md).
 
+## Syntax
+
+See this [document](https://www.overleaf.com/project/601ca2d9130d22835c6c5357).
+
 # Misc
 Our slides used when presenting to the CS4215 AY20/21 Sem 2 cohort can be found [here](https://docs.google.com/presentation/d/1hgKo9DvKbC6hLd53lOCuMB66Lx-zycRfMBpe18J46Ec/edit?usp=sharing).
