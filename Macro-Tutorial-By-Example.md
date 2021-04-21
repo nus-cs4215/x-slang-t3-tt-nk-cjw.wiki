@@ -1,5 +1,7 @@
 *Note: Examples here can be found in `src/demo/macros`*
 
+Learn by macros (re)implementing the following macros.
+
 We start off by defining a simple function which performs addition.
 
 ```
