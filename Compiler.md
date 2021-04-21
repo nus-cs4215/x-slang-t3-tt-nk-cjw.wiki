@@ -26,14 +26,30 @@ The Compiler requires several core components:
 
 ![](images/compiler-flow.png)
 
-The Compiler is responsible for the following phases:
+The Compiler is responsible for Parsing input programs, followed by Macro Expansion.
 
-1. Parsing input programs into Racket Syntax, represented as `SExpr`.
+### Parsing
 
-1. Syntax Transformation from `SExpr` to [Fully Evaluated Programs](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Fully-Evaluated-Programs-Specification-(FEP)).
+Input programs are parsed into `SExpr`s (which is Racket Syntax).
 
-    ```
-    [ INPUT: SExpr ] >> Compile -> expand_once -> module_core_transformer -> recursively compile >> [ OUTPUT: FEP ]
-    ```
+### Macro Expansion
 
-    This occurs via the `compile` function. It takes in the components mentioned in the previous section, and the `SExpr`. It then performs atomic syntax transformation, via `expand_once`, until we reach FEP or an erroring state. Valid programs are wrapped with `module` which binds to `module_core_transformer`. This gets invoked by the first call to `expand_once` This binding is supplied by the initial environment.
+Syntax Transformation from `SExpr` to [Fully Evaluated Programs](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Fully-Evaluated-Programs-Specification-(FEP)).
+
+```
+[ INPUT: SExpr ] >> Compile -> expand_once -> module_core_transformer -> recursively compile >> [ OUTPUT: FEP ]
+```
+
+The core functionality of Macro Expansion occurs in the `compile` function. It takes in the `SExpr` and the components mentioned in the previous section. It then performs atomic syntax transformation, via `expand_once`, until we reach FEP or an erroring state.
+
+#### Expanding Valid Programs
+
+Valid programs should be a `module` SExpr. This is bound to `module_core_transformer` in the supplied initial compilation environment. `expand_once` then applies the `module_core_transformer` after looking up this binding. This recursively compiles the Program until we reach FEP.
+
+#### Module Core Transformer
+
+Module Core Transformer has 3 passes: partial expansion (LHSes), full expansion (expressions and RHSes), and finally constructing the FEP from the previous 2 passes.
+
+Partial expansion inlines LHS bindings as well as applies Syntax Transformers (not Core Transformers).
+
+Full expansion fully expands the RHS of SExprs, recursively compiling them.
