@@ -18,7 +18,7 @@ We also maintain a bijection between all the symbolic expressions to an ID, whic
 
 A closure is defined in the following manner:
 ```typescript
-export interface VMClosure {
+interface VMClosure {
   variant: EvalDataType.VMClosure;
   env: Environment | undefined;
   closureId: number;
@@ -36,8 +36,8 @@ Let `->` be the FEP to Bytecode compilation function, and `.` be the append func
 The following is a specification of the compilation from FEP to Bytecode:
 ```
 E1 -> s1, E2 -> s2, E3 -> s3
---------------------------------------------------
-(if (E1) (E2) (E3)) -> s1.JUMP_IF_FALSE.s2.JUMP.s3
+-------------------------------------------------- where S is the length of the current compiled program
+(if (E1) (E2) (E3)) -> s1.JUMP_IF_FALSE ((|S| + 2) + |S2| + 1).s2.JUMP ((|S| + 4) + |S3|).s3
 
 E1 -> s1, E2 -> s2, ... En -> sn
 --------------------------------
