@@ -9,5 +9,17 @@ To make the `kanren` program compatible we had to:
 1. Add a binding for `eqv?`.
 
 1. Introduce a `def` macro to support `def` from `gerbil`.
+  
+    ```
+    (define-syntax def
+      (lambda (stx)
+        (syntax-case stx
+            [('def (name args ...) body...+)
+             ('define name
+                      ('lambda (args ...) body...+))]
+          [('def name body)
+           ('define name body)])))
+    ```
+    
 
 We now have a relational programming library at our disposal!
