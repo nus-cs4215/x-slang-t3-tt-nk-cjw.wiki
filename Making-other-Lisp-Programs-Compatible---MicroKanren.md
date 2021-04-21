@@ -1,4 +1,4 @@
-We currently have an [implementation of `MicroKanren`](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/examples/kanren.rkt), which was ported over from gerbil-scheme [(source)](https://github.com/kwannoel/gerbilKanren).
+We currently have an [implementation of `MicroKanren`](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/examples/kanren.rkt), which was ported over from [`gerbil-scheme`](cons.io) [(source)](https://github.com/kwannoel/gerbilKanren).
 
 A great benefit language extensibility is that it becomes easy to port scripts over from other lisp-dialects.
 
