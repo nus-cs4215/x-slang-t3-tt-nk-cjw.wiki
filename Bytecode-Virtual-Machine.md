@@ -1,4 +1,4 @@
-We explored an evaluator implementation that first compiles the FEP program into our Bytecode representation, and then evaluates the Bytecode in a Virtual Machine.
+We explored an evaluator implementation that first compiles the FEP program into our Bytecode representation, and then evaluates the Bytecode in a Virtual Machine. The implementation can be found [here](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/tree/master/src/virtual_machine)
 
 # Compilation to Bytecode
 During the compilation phase, we maintain a structure `ProgramState`, which is an interface defined in the following manner:
@@ -32,7 +32,7 @@ The `formals` and `rest` field corresponds to the id of the names of the `formal
 
 ## Compilation Specification
 
-Let `->` be the FEP to Bytecode compilation function, and `.` be the append function. Let `PS` be the program state
+Let `->` be the FEP to Bytecode compilation function, and `.` be the append function. Let `PS` be the program state. For the list of Opcodes, refer [here](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/src/virtual_machine/opcodes.ts).
 The following is a specification of the compilation from FEP to Bytecode:
 
 ### Literals
