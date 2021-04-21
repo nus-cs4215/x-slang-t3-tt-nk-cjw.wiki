@@ -3,7 +3,7 @@ We explored an evaluator implementation that first compiles the FEP program into
 # Compilation to Bytecode
 During the compilation phase, we maintain a structure `ProgramState`, which is an interface defined in the following manner:
 ```typescript
-export interface ProgramState {
+interface ProgramState {
   nameToNameId: Map<string, number>;
   nameIdToName: string[];
   constIdToSExpr: SExpr[];
@@ -34,11 +34,16 @@ The `formals` and `rest` field corresponds to the id of the names of the `formal
 
 Let `->` be the FEP to Bytecode compilation function, and `.` be the append function. Let `PS` be the program state
 The following is a specification of the compilation from FEP to Bytecode:
+
+### Conditionals
 ```
 E1 -> s1, E2 -> s2, E3 -> s3
 -------------------------------------------------- where S is the length of the current compiled program
 (if (E1) (E2) (E3)) -> s1.JUMP_IF_FALSE ((|S| + 2) + |S2| + 1).s2.JUMP ((|S| + 4) + |S3|).s3
+```
 
+### Sequencing
+```
 E1 -> s1, E2 -> s2, ... En -> sn
 --------------------------------
 (begin (E1) (E2) ... (En)) -> s1.s2. ... .s(n-1).POP_N (n - 1).sn
@@ -46,10 +51,22 @@ E1 -> s1, E2 -> s2, ... En -> sn
 E1 -> s1, E2 -> s2, ... En -> sn
 --------------------------------
 (begin0 (E1) (E2) ... (En)) -> s1.s2. ... .sn.POP_N (n - 1)
+```
 
+### Functions
+```
 ----------------------------------------------- where PS.idToClosure(<f id>) = the VM closure representing (#%plain-lambda (f) (E))
 (#%plain-lambda (f) (E)) -> MAKE_FUNC <f id>
 
+
+f -> fc, E1 -> s1, E2 -> s2, ... , En -> sn
+------------------------------------------
+(#%plain-app (f) ((E1) (E2) ... (En))) ->
+fc.s1.s2. ... .sn.CALL n
+```
+
+### Local Binding
+```
 E1 -> s1, E2 -> s2, ... En -> sn, F1 -> t1, F2 -> t2, ... Fn -> tn
 --------------------------------------------------------------------- where PS.idToName(<xi id>) = xi for all 1 <= i <= n
 (let ([x1 E1] [x2 E2] ... [xn E3]) F1 F2 ... Fn) -> 
@@ -76,21 +93,29 @@ s2.ADD_BINDING <x2 id>.
 sn.ADD_BINDING <xn id>.
 t1.t2. ... .tn
 
+```
+
+### Literals
+```
 ------------------------------- where PS.idToConst(<E id>) = (quote E) in SExpr form
 (quote E) -> MAKE_CONST <E id>
+```
 
-f -> fc, E1 -> s1, E2 -> s2, ... , En -> sn
-------------------------------------------
-(#%plain-app (f) ((E1) (E2) ... (En))) ->
-fc.s1.s2. ... .sn.CALL n
+### Variable reference
 
+```
 ------------------------------------------- where PS.nameToId(x) = <x id>
 (#%variable-reference x) -> GET_ENV <x id>
-
+```
+### Assignment
+```
 E -> s
 ----------------------------------- where PS.nameToID(x) = <x id>
 (set! x (E)) -> s.SET_ENV <x id>
+```
 
+### Definitions
+```
 E -> s
 --------------------------------------- where PS.nameToID(x) = <x id>
 (define x (E)) -> s.ADD_BINDING <x id>
@@ -117,6 +142,7 @@ class VirtualMachine {
 The Program State PS will not change, as this was changed only during the compilation process.
 We represent these properties in this manner: `(OS, ENV, CID, PC, RTS)`. Let `=>` be the transition function from one state of the virtual machine to another, and `S` be the compiled program. 
 
+## Execution Specification
 The following is a specification of the execution of the bytecodes:
 ```
 S(PC) = MAKE_CONST <E id>
