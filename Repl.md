@@ -13,7 +13,7 @@ We assume that we want to return the last statement in a module:
 ```rkt
 (module <name> <initial-import>
   ...
-  <last-stmt>
+  <last-stmt> ;; return this as evaluation result in repl
 )
 ```
 
