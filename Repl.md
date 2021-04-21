@@ -4,7 +4,7 @@ This takes Racket module files, compiles and evaluates them. It returns the last
 
 ## Inner workings
 
-We can manipulate a Racket Program using Syntax Transformers (Macros). See our [Macro By Example](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Macro-Tutorial-By-Example) Tutorial or [Racket Docs](https://docs.racket-lang.org/guide/macros.html) for a detailed introduction. 
+We can manipulate a Racket Program using Syntax Transformers (Macros). See [Macro By Example](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/wiki/Macro-Tutorial-By-Example) for a brief introduction of the macros we support or [Racket Docs](https://docs.racket-lang.org/guide/macros.html) for a more detailed introduction.
 
 Currently our Racket Source Files get compiled into Modules. This returns a set of bindings after evaluation, as part of the specification of a module. The bindings are indicated by `#%provide` (i.e. export).
 
