@@ -1,0 +1,13 @@
+We currently have an [implementation of `MicroKanren`](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/examples/kanren.rkt), which was ported over from gerbil-scheme [(source)](https://github.com/kwannoel/gerbilKanren).
+
+A great benefit language extensibility is that it becomes easy to port scripts over from other lisp-dialects.
+
+To make the `kanren` program compatible we had to:
+
+1. Wrap the source script in `module` form.
+
+1. Add a binding for `eqv?`.
+
+1. Introduce a `def` macro to support `def` from `gerbil`.
+
+We now have a relational programming library at our disposal!
