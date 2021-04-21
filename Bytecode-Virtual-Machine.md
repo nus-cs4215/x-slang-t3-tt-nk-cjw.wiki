@@ -211,12 +211,21 @@ S(PC) = MAKE_FUNC <f id>
 (OS, ENV, CID, PC, RTS) => ((ENV, c.ID, c.formals, c.rest, c.body).OS, ENV, CID, PC + 1, RTS)
 
 S(PC) = CALL n
--------------------------- 
+-------------------------- if rest = undefined
 (xn. ... .x2.x1.(ENV', CID', formals, rest, body).OS, ENV, CID, PC + 1, RTS) => 
 (<>, ENV'', CID', 0, (ENV, CID, PC + 1, OS).RTS)
 
 Assign PS.body to be body
 and where ENV'' = ENV'[f1 <- x1][f2 <- x2]...[fn <- xn]
 and f1 ... fn are the list of formals
-```
 
+
+S(PC) = CALL n
+-------------------------- if rest != undefined, and |formals| = m
+(xn. ... .x2.x1.(ENV', CID', formals, rest, body).OS, ENV, CID, PC + 1, RTS) => 
+(<>, ENV'', CID', 0, (ENV, CID, PC + 1, OS).RTS)
+
+Assign PS.body to be body
+and where ENV'' = ENV'[f1 <- x1][f2 <- x2]...[fm <- xm][r <- (x(m+1)...xn)
+and f1 ... fn are the list of formals, and r is the name of the rest
+```
