@@ -99,3 +99,68 @@ E -> s
 ----------------------------------------------------- where PS.nameToID(x) = <x id>
 (define-syntax x (E)) -> s.ADD_SYNTAX_BINDING <x id>
 ```
+
+# Execution of Bytecode
+The Virtual Machine where the Bytecode is executed is formed in this way:
+```typescript
+class VirtualMachine {
+  P: CompiledProgram;
+  programState: ProgramState;
+  OS: EvalResult[];
+  env: Environment;
+  closureId: number;
+  PC: number;
+  RTS: StackFrame[];
+}
+```
+
+The Program State PS will not change, as this was changed only during the compilation process.
+We represent these properties in this manner: `(OS, ENV, CID, PC, RTS)`. Let `=>` be the transition function from one state of the virtual machine to another, and `S` be the compiled program. 
+
+The following is a specification of the execution of the bytecodes:
+```
+S(PC) = MAKE_CONST <E id>
+----------------------------- where s = PS.idToConst(<E id>)
+(OS, ENV, CID, PC, RTS) => (s.OS, ENV, CID, PC + 1, RTS)
+
+S(PC) = POP_N n
+------------------
+(x1.x2. ... .xn.OS, ENV, CID, PC, RTS) => (OS, ENV, CID, PC + 1, RTS)
+
+S(PC) = ADD_BINDING <x id>
+-------------------------- where x = PS.idToName(<x id>)
+(s.OS, ENV, CID, PC, RTS) => (OS, ENV[x <- s], CID, PC + 1, RTS)
+
+S(PC) = ADD_BINDING <x id>
+-------------------------- where x = PS.idToName(<x id>)
+(OS, ENV, CID, PC, RTS) => (OS, ENV[x <- undefined], CID, PC + 1, RTS)
+
+S(PC) = GET_ENV <x id>
+------------------------- where s = ENV(PS.idToName(<x id>))
+(OS, ENV, CID, PC, RTS) => (s.OS, ENV, CID, PC + 1, RTS)
+
+S(PC) = SET_ENV <x id>
+------------------------ where x = PC.idToName(<x id>)
+(s.OS, ENV, CID, PC, RTS) => (OS, ENV[x <- s], CID, PC + 1, RTS)
+
+S(PC) = JUMP addr
+-------------
+(OS, ENV, CID, PC, RTS) => (OS, ENV, CID, addr, RTS)
+
+S(PC) = JUMP_IF_FALSE addr
+---------------------- if s = true
+(s.OS, ENV, CID, PC, RTS) => (OS, ENV, CID, PC + 1, RTS)
+
+S(PC) = JUMP_IF_FALSE addr
+--------------------------- if s = false
+(s.OS, ENV, CID, PC, RTS) => (OS, ENV, CID, addr, RTS)
+
+S(PC) = EXTEND_ENV
+------------------------ where ENV' is an environment with ENV as parent
+(OS, ENV, CID, PC, RTS) => (OS, ENV', CID, PC + 1, RTS)
+
+S(PC) = END_SCOPE
+---------------------- where ENV' is an environment with ENV as parent
+(OS, ENV', CID, PC, RTS) => (OS, ENV, CID, PC + 1, RTS)
+```
+
