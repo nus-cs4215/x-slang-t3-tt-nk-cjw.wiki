@@ -1,8 +1,10 @@
 We currently have an [implementation of `MicroKanren`](https://github.com/nus-cs4215/x-slang-t3-tt-nk-cjw/blob/master/examples/kanren.rkt), which was ported over from [`gerbil-scheme`](https://cons.io) [(source)](https://github.com/kwannoel/gerbilKanren).
 
-Different languages have different built-in language features, as such porting a script between similar languages may not be straightforward, as you have to think of ways to simulate such language features for compatibility.
+Different languages have different built-in language features. As such porting a script between similar languages may not be straightforward. 
 
-Another approach is to leverage Language extensibility, which is a feature of Racket. We can easily extend language through the use of macros.
+One approach would be to rewrite it in the destination language's primitive constructs, which is error prone, since it requires modification of the source program. 
+
+Another approach is to leverage Language extensibility, which is present in Racket, through the use of macros. This allows us to extend our language to include syntactic constructs from another language, and reuse the source script without modification.
 
 We demonstrate such a case by porting MicroKanren from **Gerbil Scheme** to our implementation of Racket.
 
