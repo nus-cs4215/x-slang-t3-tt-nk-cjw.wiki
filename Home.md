@@ -24,9 +24,9 @@ Should be called macro expander if we're being pedantic. Compiles Syntax to Full
 
 Evaluator for Racket programs in FEP form.
 
-## [Repl](Repl)
+## [Frontend](frontend)
 
-A non-interactive repl for compiling and running `*.rkt` source files.
+We provide a cli tool for compiling and running `*.rkt` source files.
 
 # Specifications
 
